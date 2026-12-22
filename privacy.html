@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個人情報の取り扱い｜ブルスク興業株式会社</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tailwind.css" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <style>
+    .pp h2 { margin-top: 2.25rem; padding-left: .75rem; border-left: 4px solid var(--brand-navy); font-size: 1.0625rem; font-weight: 900; color: var(--brand-navy-dark); }
+    .pp p, .pp li { margin-top: .6rem; font-size: .9375rem; line-height: 1.85; color: #2b3245; }
+    .pp ul { margin-top: .4rem; padding-left: 1.25rem; list-style: disc; }
+    .pp table { margin-top: .8rem; width: 100%; border-collapse: collapse; font-size: .875rem; }
+    .pp th, .pp td { border: 1px solid #dce2ee; padding: .6rem .8rem; text-align: left; vertical-align: top; line-height: 1.7; }
+    .pp th { width: 32%; background: #f4f6fa; font-weight: 700; color: var(--brand-navy-dark); }
+  </style>
+</head>
+<body class="bg-white text-[#171B2A] antialiased">
+  <!-- LP専用「個人情報の取り扱い」ページ（2026-12-22 作成）。
+       フォームの項目・送信の仕組み（send.php：メールで届ける、添付はサーバーに保存しない、連続送信防止のためIPアドレスを短期記録）に合わせて書いています。
+       仕組みや項目を変えたら、このページも直してください。制定日は公開日に合わせて書き換えてください。 -->
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between gap-3 px-4 sm:px-6">
+      <a href="./index.html" class="flex items-center gap-2.5" aria-label="ブルスク興業株式会社 LPトップへ">
+        <img src="./assets/images/logo-mark.png" alt="ブルスク興業株式会社 ロゴマーク" width="120" height="162" class="h-9 w-auto" />
+        <span class="text-base font-black tracking-tight text-brand-navy-dark sm:text-lg">ブルスク興業株式会社</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="pp mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <p class="lp-section-eyebrow">PRIVACY</p>
+    <h1 class="mt-2 text-2xl font-black tracking-tight text-brand-navy-dark sm:text-3xl">個人情報の取り扱い</h1>
+    <p>ブルスク興業株式会社（以下「当社」）は、このページの「概算見積りのご相談」フォームなどでお預かりする個人情報を、次のとおり取り扱います。</p>
+
+    <h2>1. お預かりする情報</h2>
+    <ul>
+      <li>ご相談者さまの立場（売却・仲介／仕入れ・購入検討／施設・総務）</li>
+      <li>会社名、ご担当者名、電話番号、メールアドレス</li>
+      <li>物件の所在地（都道府県・市区町村・町名番地）</li>
+      <li>建物の情報（構造、階数、延床面積、建物の用途、敷地面積、築年数、残置物・設備の有無）、引渡し・購入判断・閉鎖などの予定時期、ご要望・備考</li>
+      <li>添付いただいた写真・図面・物件資料などのファイル</li>
+      <li>送信日時、送信元のIPアドレス、送信元のページのURL（いたずらや連続送信を防ぐため）</li>
+    </ul>
+
+    <h2>2. 使いみち</h2>
+    <p>お預かりした情報は、次の目的にだけ使います。</p>
+    <ul>
+      <li>概算見積りを作り、メールでお送りするため</li>
+      <li>ご相談の内容を確認し、お電話・メールでご説明やご連絡をするため</li>
+      <li>ご希望に応じて、現地調査や正式なお見積り、工事のご案内をするため</li>
+      <li>いたずらや連続送信を防ぎ、フォームを安全に運用するため</li>
+    </ul>
+
+    <h2>3. 添付ファイルについて</h2>
+    <p>添付いただいたファイルは、ご相談の内容とあわせてメールで当社に届きます。ウェブサーバーには保存しません。写真や資料に、ご相談者さま以外の方の情報（人の顔、車のナンバー、氏名の入った書類など）が写っている場合は、差し支えのない範囲でお送りください。</p>
+
+    <h2>4. 第三者への提供</h2>
+    <p>法令にもとづく場合を除き、ご本人の同意なく、個人情報を第三者に提供することはありません。</p>
+
+    <h2>5. 取り扱いの委託</h2>
+    <p>ウェブサイトとメールの運用のため、サーバーの管理を外部の事業者に委託しています。委託先には、適切に取り扱うよう求めます。</p>
+
+    <h2>6. 安全のための管理</h2>
+    <p>個人情報は、必要な期間だけ保管し、紛失・漏えい・改ざんなどが起きないよう、社内で管理します。フォームの送信は暗号化された通信（SSL/TLS）で行います。</p>
+
+    <h2>7. 開示・訂正・利用停止などのご請求</h2>
+    <p>ご本人から、当社がお預かりしている個人情報の開示・訂正・削除・利用停止などのご請求があった場合は、ご本人であることを確認したうえで、法令にもとづき対応します。下の窓口までご連絡ください。</p>
+
+    <h2>8. お問い合わせ窓口</h2>
+    <table>
+      <tr><th scope="row">事業者</th><td>ブルスク興業株式会社</td></tr>
+      <tr><th scope="row">代表者</th><td>代表取締役 ユルドゥルム・エクレム</td></tr>
+      <tr><th scope="row">所在地</th><td>〒241-0032 神奈川県横浜市旭区今宿東町1478-11-201</td></tr>
+      <tr><th scope="row">電話</th><td>045-958-2515</td></tr>
+      <tr><th scope="row">FAX</th><td>045-330-5818</td></tr>
+      <tr><th scope="row">メール</th><td>info@brusk.co.jp</td></tr>
+    </table>
+
+    <h2>9. このページの変更</h2>
+    <p>法令の改正や運用の見直しにあわせて、内容を変えることがあります。変えたときは、このページでお知らせします。</p>
+
+    <p class="mt-10 text-sm text-slate-500">制定日：〔公開日に記入〕</p>
+
+    <p class="mt-8"><a href="./index.html#estimate-form" class="font-bold text-brand-navy underline hover:no-underline">← 概算見積りのご相談に戻る</a></p>
+  </main>
+
+  <footer class="bg-brand-navy-deep py-8 text-center text-xs text-slate-400">&copy; ブルスク興業株式会社</footer>
+</body>
+</html>

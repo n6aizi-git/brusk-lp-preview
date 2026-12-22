@@ -1,0 +1,716 @@
+/* ==========================================================================
+   ブルスク興業株式会社 法人向け解体LP — Stylesheet
+   配色ルール：ロゴカラー（#2A2D93 / #FFF100）を最優先に設計
+   黄色はボタン（黄地×紺文字）とアクセントのみに使用
+   ========================================================================== */
+
+:root {
+  /* Brand Colors (derived from logo-mark.png: #2A2D93 & #FFF100) */
+  --brand-navy: #2A2D93;
+  --brand-navy-dark: #141754;
+  --brand-navy-deep: #0D103B;
+  --brand-navy-light: #EEF0FA;
+  --brand-yellow: #FFF100;
+  --brand-yellow-hover: #EFE100;
+
+  /* Neutrals */
+  --surface-white: #FFFFFF;
+  --surface-subtle: #F4F6FA;
+  --border-subtle: #DCE2EE;
+  --text-primary: #171B2A;
+  --text-secondary: #4A5368;
+  --text-muted: #647087;
+
+  /* Typography */
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+/* Smooth scrolling with reduced motion respect */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--surface-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Offset anchor jumps for sticky header */
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Accessible focus ring across all interactive controls */
+:focus-visible {
+  outline: 3px solid var(--brand-navy);
+  outline-offset: 2px;
+}
+
+.bg-navy-dark :focus-visible,
+.bg-navy-deep :focus-visible,
+.lp-hero :focus-visible {
+  outline: 3px solid var(--brand-yellow);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: Primary CTA Button (Always Yellow bg + Deep Navy text)
+   -------------------------------------------------------------------------- */
+.lp-btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--brand-yellow);
+  color: var(--brand-navy-dark);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(13, 16, 59, 0.18);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lp-btn-cta:hover {
+  background-color: var(--brand-yellow-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(13, 16, 59, 0.24);
+}
+
+.lp-btn-cta:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: Section Eyebrow & Heading
+   -------------------------------------------------------------------------- */
+.lp-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-navy);
+}
+
+.lp-section-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 3px;
+  background-color: var(--brand-yellow);
+  border-radius: 2px;
+}
+
+.lp-section-eyebrow--on-dark {
+  color: var(--brand-yellow);
+}
+
+.lp-section-eyebrow--on-dark::before {
+  background-color: var(--brand-yellow);
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: Hero Background Overlay
+   支給画像（hero-main.jpg）自体に左側の濃紺フェードが入っているため、
+   PCでは追加オーバーレイをかけず鮮やかな原画を活かし、スマホのみ視認性補助を適用
+   -------------------------------------------------------------------------- */
+.lp-hero {
+  position: relative;
+  max-width: 1920px;
+  margin-inline: auto;
+  background-color: #03113A;
+  overflow: hidden;
+}
+
+.lp-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(3, 17, 58, 0.35) 0%,
+    rgba(3, 17, 58, 0) 36%
+  );
+}
+
+.lp-hero h1,
+.lp-hero p {
+  text-shadow: 0 2px 14px rgba(3, 12, 42, 0.72), 0 1px 3px rgba(3, 12, 42, 0.6);
+}
+
+@media (max-width: 767px) {
+  .lp-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(3, 17, 58, 0.42) 0%,
+      rgba(3, 17, 58, 0.68) 55%,
+      rgba(3, 17, 58, 0.84) 100%
+    );
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: Building Type Card & Toggleable Record Badge
+   -------------------------------------------------------------------------- */
+.lp-card-building {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lp-card-building:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20, 23, 84, 0.08);
+}
+
+.lp-card-building .lp-badge-record {
+  display: none;
+}
+
+.lp-card-building[data-has-record="true"] .lp-badge-record {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  position: absolute;
+  top: 0.625rem;
+  left: 0.625rem;
+  z-index: 2;
+  background-color: var(--brand-navy-dark);
+  color: var(--brand-yellow);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: Real Photo Visibility Controls (Works / Machinery / Staff)
+   写真がない間は枠を表示せず、実写真追加時に data-has-photo="true" へ切替
+   未確定の実績カードは data-published="false" で非表示にできる
+   -------------------------------------------------------------------------- */
+.lp-real-photo-group[data-has-photo="false"] {
+  display: none;
+}
+
+.lp-card-work[data-published="false"] {
+  display: none;
+}
+
+.lp-card-work[data-has-photo="false"] .lp-work-photo {
+  display: none;
+}
+
+.lp-card-work[data-has-photo="false"] {
+  border-top: 4px solid var(--brand-navy);
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: Flow Steps
+   -------------------------------------------------------------------------- */
+.lp-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background-color: var(--brand-navy);
+  color: var(--brand-yellow);
+  font-weight: 900;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: FAQ Accordion (<details name="faq">)
+   -------------------------------------------------------------------------- */
+.lp-faq-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--surface-white);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lp-faq-item[open] {
+  border-color: var(--brand-navy);
+  box-shadow: 0 4px 16px rgba(42, 45, 147, 0.08);
+}
+
+.lp-faq-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.lp-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background-color: var(--brand-navy-light);
+  color: var(--brand-navy);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.lp-faq-item[open] .lp-faq-icon {
+  transform: rotate(45deg);
+  background-color: var(--brand-navy);
+  color: var(--brand-yellow);
+}
+
+.lp-faq-body {
+  padding: 0 1.25rem 1.25rem 1.25rem;
+  color: var(--text-secondary);
+  border-top: 1px solid #eef1f7;
+  padding-top: 1rem;
+  line-height: 1.75;
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: Estimate Form Role Tabs & Controls
+   -------------------------------------------------------------------------- */
+.lp-role-option {
+  position: relative;
+}
+
+.lp-role-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.lp-role-option label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.875rem 0.75rem;
+  border: 2px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--surface-white);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  height: 100%;
+}
+
+.lp-role-option input[type="radio"]:checked + label {
+  border-color: var(--brand-navy);
+  background-color: var(--brand-navy);
+  color: var(--surface-white);
+  box-shadow: 0 4px 12px rgba(42, 45, 147, 0.2);
+}
+
+.lp-role-option input[type="radio"]:checked + label .lp-role-sub {
+  color: var(--brand-yellow);
+}
+
+.lp-role-option input[type="radio"]:focus-visible + label {
+  outline: 3px solid var(--brand-yellow);
+  outline-offset: 2px;
+}
+
+.lp-input {
+  width: 100%;
+  border: 1.5px solid #c9d2e3;
+  border-radius: 6px;
+  padding: 0.75rem 0.875rem;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background-color: var(--surface-white);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lp-input:focus {
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(42, 45, 147, 0.14);
+  outline: none;
+}
+
+.lp-input[aria-invalid="true"] {
+  border-color: #c81e1e;
+  background-color: #fff8f8;
+}
+
+.lp-badge-required {
+  display: inline-block;
+  background-color: #c81e1e;
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+.lp-badge-optional {
+  display: inline-block;
+  background-color: #e6ebf5;
+  color: #4a5368;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENT: Mobile Sticky CTA Bar
+   -------------------------------------------------------------------------- */
+.lp-sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background-color: rgba(13, 16, 59, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 2px solid var(--brand-yellow);
+  padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.lp-sticky-cta.is-hidden {
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   2026-12-22 追加（KEN）：所有重機セクション・フォーム・数字の帯・流れ2段
+   ========================================================================== */
+
+/* おすすめバッジ（フォーム「概算の精度が上がる3項目」） */
+.lp-badge-recommended {
+  display: inline-block;
+  background-color: var(--brand-yellow);
+  color: var(--brand-navy-dark);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 1px rgba(20, 23, 84, 0.18);
+}
+
+/* フォーム左帯の手順番号 */
+.lp-form-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background-color: var(--brand-yellow);
+  color: var(--brand-navy-dark);
+  font-weight: 900;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   所有重機（#machines）
+   --machine-photo-max：ユンボ写真1枚の表示幅の上限。
+   今の写真は226px四方と小さいため240pxで止めています。
+   元の大きい写真に差し替えたら、ここを 400px などに広げてください（この1か所だけでOK）。
+   -------------------------------------------------------------------------- */
+:root {
+  --machine-photo-max: 240px;
+}
+
+.lp-machine-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  font-size: 1.125rem;
+  font-weight: 900;
+  color: var(--brand-navy-dark);
+}
+
+.lp-machine-count {
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 900;
+  color: var(--brand-navy);
+  background: linear-gradient(transparent 68%, var(--brand-yellow) 68%);
+  padding: 0 0.15em;
+}
+
+.lp-machine-count small {
+  font-size: 0.875rem;
+  margin-left: 0.1em;
+}
+
+.lp-machine-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .lp-machine-gallery {
+    grid-template-columns: repeat(3, minmax(0, var(--machine-photo-max)));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-machine-gallery {
+    grid-template-columns: repeat(4, minmax(0, var(--machine-photo-max)));
+  }
+}
+
+/* 写真が1枚もないときはギャラリーごと非表示 */
+.lp-machine-gallery:not(:has(.lp-machine-card[data-has-photo="true"])) {
+  display: none;
+}
+
+.lp-machine-card {
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-white);
+}
+
+.lp-machine-card[data-has-photo="false"] {
+  display: none;
+}
+
+.lp-machine-photo,
+.lp-dump-photo {
+  position: relative;
+  overflow: hidden;
+  background-color: #e5e9f2;
+}
+
+.lp-machine-photo {
+  aspect-ratio: 1 / 1;
+}
+
+.lp-machine-photo img,
+.lp-dump-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 型番：figcaption の data-model に値を入れたときだけ表示（空なら欄ごと出さない） */
+.lp-machine-model {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--brand-navy-dark);
+}
+
+.lp-machine-model::after {
+  content: attr(data-model);
+}
+
+.lp-machine-model[data-model=""] {
+  display: none;
+}
+
+/* 「実写真」の印 */
+.lp-tag-real {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  background-color: var(--brand-navy-dark);
+  color: var(--brand-yellow);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* 機種・台数の一覧 */
+.lp-machine-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background-color: var(--surface-white);
+  font-size: 0.875rem;
+}
+
+.lp-machine-table th,
+.lp-machine-table td {
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid #eef1f7;
+}
+
+.lp-machine-table tbody tr:last-child th,
+.lp-machine-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lp-machine-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.lp-machine-table td {
+  text-align: right;
+  font-weight: 800;
+  color: var(--brand-navy);
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .lp-machine-table {
+    max-width: calc(var(--machine-photo-max) * 4 + 3rem);
+  }
+  .lp-machine-table.lp-machine-table--full {
+    max-width: none;
+  }
+}
+
+/* ダンプ写真：高さをそろえて横並び（16:9 と 1:1 → 幅の比 16:9） */
+.lp-dump-photos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .lp-dump-photos {
+    grid-template-columns: 16fr 9fr;
+  }
+}
+
+.lp-dump-card {
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-white);
+}
+
+.lp-dump-card--wide .lp-dump-photo {
+  aspect-ratio: 16 / 9;
+}
+
+.lp-dump-card--square .lp-dump-photo {
+  aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 640px) {
+  .lp-dump-card--square .lp-dump-photo {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.lp-dump-card figcaption {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--brand-navy-dark);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   B-3（KEN案）：数字の帯
+   -------------------------------------------------------------------------- */
+.lp-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.1rem 0.75rem;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+}
+
+.lp-stat-num {
+  font-size: 1.125rem;
+  font-weight: 900;
+  color: var(--brand-yellow);
+  letter-spacing: 0.02em;
+}
+
+.lp-stat-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #dfe3f3;
+}
+
+a.lp-stat:hover .lp-stat-num {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 1024px) {
+  .lp-stat {
+    padding: 1.4rem 1rem;
+  }
+  .lp-stat-num {
+    font-size: 1.3rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   B-4（KEN案）：流れ2段の見出し
+   -------------------------------------------------------------------------- */
+.lp-flow-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--brand-navy);
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--brand-navy-dark);
+}
+
+.lp-flow-stage-note {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}

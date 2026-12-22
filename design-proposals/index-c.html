@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>案C：数字主導・インダストリアル精密｜ブルスク興業LP フル版デザイン案</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <style>
+    /* =====================================================================
+       PROPOSAL C — 数字主導・インダストリアル精密（Data-Driven / Spec-Forward）
+       - 数字の説得力と精密な1px構造線で「きちんとした法人企業」の安心感を最大化
+       - 濃紺の数値モジュール＋白地の明快なスペック整理で読み手の判断を速める
+       ===================================================================== */
+    .pc-num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+    }
+
+    /* 1. 数字の帯：濃紺地×黄色トップラインの3分割大型データパネル */
+    .pc-stats {
+      background-color: var(--brand-navy-deep);
+      color: #ffffff;
+      border-bottom: 4px solid var(--brand-yellow);
+    }
+    .pc-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .pc-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .pc-stat-panel {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      text-decoration: none;
+      color: #ffffff;
+    }
+    .pc-stat-panel:last-child {
+      border-bottom: none;
+    }
+    @media (min-width: 768px) {
+      .pc-stat-panel {
+        padding: 1.75rem 1.75rem;
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .pc-stat-panel:first-child { padding-left: 0; }
+      .pc-stat-panel:last-child { border-right: none; padding-right: 0; }
+    }
+    .pc-stat-digit {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--brand-yellow);
+      flex-shrink: 0;
+    }
+    .pc-stat-digit small {
+      font-size: 0.9375rem;
+      color: #ffffff;
+      margin-left: 0.1em;
+    }
+    .pc-stat-meta strong {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .pc-stat-meta > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.2rem;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* 2. こんなお悩みに：濃紺ヘッダー帯付き3列仕様パネル（ひと目で3立場を区別） */
+    .pc-pain-section {
+      background-color: #f6f8fc;
+      padding: 5rem 0;
+    }
+    .pc-pain-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 1024px) {
+      .pc-pain-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+    .pc-pain-card {
+      background-color: #ffffff;
+      border: 1px solid #cfd8e8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pc-pain-head {
+      background-color: var(--brand-navy-dark);
+      color: #ffffff;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .pc-pain-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      background-color: var(--brand-yellow);
+      color: var(--brand-navy-dark);
+      font-size: 0.8125rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .pc-pain-head h3 {
+      font-size: 1.0625rem;
+      font-weight: 900;
+    }
+    .pc-pain-body {
+      padding: 1.5rem 1.35rem;
+      flex: 1;
+    }
+    .pc-pain-body ul {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.9375rem;
+      line-height: 1.68;
+      color: #242c40;
+    }
+    .pc-pain-body li {
+      position: relative;
+      padding-left: 1.25rem;
+    }
+    .pc-pain-body li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 8px;
+      height: 2px;
+      background-color: var(--brand-navy);
+    }
+    .pc-pain-foot {
+      border-top: 1px solid #e4eaf4;
+      padding: 1rem 1.35rem;
+      background-color: #fafbfe;
+    }
+    .pc-pain-foot a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 900;
+      color: var(--brand-navy);
+      text-decoration: none;
+    }
+    .pc-pain-foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* 3. 選ばれる理由：左に濃紺データブロック＋右に根拠テキストの2×2精密モジュール */
+    .pc-reasons-section {
+      background-color: #ffffff;
+      padding: 5rem 0;
+      border-top: 1px solid #dce3f0;
+    }
+    .pc-reasons-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 1024px) {
+      .pc-reasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+    .pc-reason-mod {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid #cfd8e8;
+      background-color: #ffffff;
+    }
+    @media (min-width: 640px) {
+      .pc-reason-mod {
+        grid-template-columns: 176px minmax(0, 1fr);
+      }
+    }
+    .pc-reason-data {
+      background-color: var(--brand-navy);
+      color: #ffffff;
+      padding: 1.35rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .pc-reason-data--deep {
+      background-color: var(--brand-navy-dark);
+    }
+    .pc-reason-data-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .pc-reason-data-val {
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+    .pc-reason-data-val strong {
+      font-size: 2rem;
+      color: var(--brand-yellow);
+      margin: 0 0.05em;
+    }
+    .pc-reason-copy {
+      padding: 1.5rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .pc-reason-copy h3 {
+      font-size: 1.125rem;
+      font-weight: 900;
+      color: var(--brand-navy-dark);
+    }
+    .pc-reason-copy p {
+      margin-top: 0.65rem;
+      font-size: 0.875rem;
+      line-height: 1.72;
+      color: #414b61;
+    }
+
+    /* 4. 所有重機（山場）：濃紺スペックヘッダー＋精密カタロググリッド */
+    .pc-machines-section {
+      background-color: #eef1f7;
+      padding: 5.5rem 0;
+      border-top: 4px solid var(--brand-navy-dark);
+    }
+    .pc-machines-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 2px solid var(--brand-navy-dark);
+    }
+    @media (min-width: 1024px) {
+      .pc-machines-top {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+      }
+    }
+    .pc-total-strip {
+      display: flex;
+      gap: 1rem;
+    }
+    .pc-total-pill {
+      background-color: var(--brand-navy-dark);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      min-width: 150px;
+      border-bottom: 3px solid var(--brand-yellow);
+    }
+    .pc-total-pill span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .pc-total-pill strong {
+      font-size: 2.5rem;
+      line-height: 1.05;
+      font-weight: 900;
+      color: var(--brand-yellow);
+    }
+    .pc-total-pill small {
+      font-size: 0.9rem;
+      color: #ffffff;
+      margin-left: 0.15em;
+    }
+
+    /* ユンボカタログ：左に4枚横並び（最大226px）または2×2、右にスペック表の精密パネル */
+    .pc-catalog-panel {
+      margin-top: 2.5rem;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e6;
+    }
+    .pc-panel-head {
+      background-color: var(--brand-navy-dark);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .pc-panel-head h3 {
+      font-size: 1.125rem;
+      font-weight: 900;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .pc-panel-head-num {
+      font-size: 1.75rem;
+      color: var(--brand-yellow);
+    }
+    .pc-panel-body {
+      padding: 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .pc-panel-body {
+        padding: 2rem;
+      }
+    }
+    .pc-yunbo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .pc-yunbo-grid {
+        grid-template-columns: 448px minmax(0, 1fr);
+        gap: 2.5rem;
+      }
+    }
+    .pc-yunbo-photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 216px));
+      gap: 0.75rem;
+      justify-content: start;
+    }
+    .pc-yunbo-photos:not(:has(.pc-ycard[data-has-photo="true"])) {
+      display: none;
+    }
+    .pc-ycard {
+      border: 1px solid #d5ddec;
+      background-color: #f8faff;
+      overflow: hidden;
+    }
+    .pc-ycard[data-has-photo="false"] { display: none; }
+    .pc-yphoto {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-width: 226px;
+      overflow: hidden;
+    }
+    .pc-yphoto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pc-spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--brand-navy);
+      font-size: 0.9375rem;
+    }
+    .pc-spec-table th,
+    .pc-spec-table td {
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid #e4e9f3;
+    }
+    .pc-spec-table th {
+      text-align: left;
+      font-weight: 700;
+      color: #171b2a;
+    }
+    .pc-spec-table td {
+      text-align: right;
+      font-weight: 900;
+      color: var(--brand-navy);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ダンプカタログ：左に3台写真＋下に5車種表、右にFUSO 8tを大きく配置 */
+    .pc-dump-catalog {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .pc-dump-catalog {
+        grid-template-columns: 1.55fr 1fr;
+        gap: 2rem;
+      }
+    }
+    .pc-dump-card {
+      border: 1px solid #d5ddec;
+      background-color: #f8faff;
+    }
+    .pc-dump-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .pc-dump-img--wide { aspect-ratio: 16 / 9; }
+    .pc-dump-img--sq { aspect-ratio: 1 / 1; }
+    .pc-dump-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pc-dump-card figcaption {
+      padding: 0.7rem 0.9rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #3f485e;
+      border-top: 1px solid #e4e9f3;
+    }
+
+    /* --- 後半セクション（案C：数字主導・インダストリアル精密） --- */
+    .pc-works-section { background-color: #ffffff; padding: 5.5rem 0; }
+    .pc-works-grid {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .pc-work-card {
+      flex: 1 1 310px;
+      border: 1px solid #cbd5e6;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .pc-work-inner {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pc-work-head {
+      background-color: var(--brand-navy-dark);
+      color: #ffffff;
+      padding: 1.1rem 1.35rem;
+    }
+    .pc-work-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--brand-yellow);
+    }
+    .pc-work-head h3 {
+      margin-top: 0.25rem;
+      font-size: 1.0625rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .pc-work-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      divide-x: 1px solid #e4e9f3;
+    }
+    .pc-work-metrics > div {
+      padding: 1.25rem 1.35rem;
+      border-right: 1px solid #e4e9f3;
+    }
+    .pc-work-metrics > div:last-child { border-right: none; }
+    .pc-work-metrics dt { font-size: 0.7rem; font-weight: 800; color: #647087; }
+    .pc-work-metrics dd { margin-top: 0.25rem; font-variant-numeric: tabular-nums; color: var(--brand-navy-dark); }
+    .pc-work-metrics dd strong { font-size: 2.1rem; font-weight: 900; line-height: 1; color: var(--brand-navy); }
+    .pc-work-metrics dd span { font-size: 0.85rem; font-weight: 800; margin-left: 0.1em; }
+
+    /* 対応建物（7件空きなし：精密ボーダー型3+4） */
+    .pc-buildings-section { background-color: #f6f8fc; padding: 5.5rem 0; border-top: 1px solid #dce3f0; }
+    .pc-buildings-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .pc-b-last { grid-column: span 2; }
+    @media (min-width: 1024px) {
+      .pc-buildings-grid { grid-template-columns: repeat(12, 1fr); gap: 1.25rem; }
+      .pc-b-top { grid-column: span 4; }
+      .pc-b-bot { grid-column: span 3; }
+      .pc-b-last { grid-column: span 3; }
+    }
+    .pc-b-card { border: 1px solid #cbd5e6; border-radius: 0; background-color: #ffffff; }
+    .pc-b-photo { aspect-ratio: 3 / 2; overflow: hidden; }
+    .pc-b-last .pc-b-photo { aspect-ratio: 21 / 9; }
+    @media (min-width: 1024px) { .pc-b-last .pc-b-photo { aspect-ratio: 3 / 2; } }
+    .pc-b-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pc-b-cap { padding: 0.85rem 1rem; border-top: 1px solid #e4e9f3; }
+    .pc-b-cap h3 { font-size: 0.9375rem; font-weight: 900; color: var(--brand-navy-dark); }
+
+    /* 流れ（2段） */
+    .pc-flow-section { background-color: #ffffff; padding: 5.5rem 0; border-top: 1px solid #dce3f0; }
+    .pc-flow-box { margin-top: 2rem; border: 1px solid #cbd5e6; }
+    .pc-flow-head {
+      background-color: #eef1fa;
+      padding: 0.9rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--brand-navy-dark);
+      border-bottom: 1px solid #cbd5e6;
+    }
+    .pc-flow-head--dark { background-color: var(--brand-navy-dark); color: #ffffff; }
+    .pc-flow-grid { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .pc-flow-grid--3 { grid-template-columns: repeat(3, 1fr); }
+      .pc-flow-grid--4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) { .pc-flow-grid--4 { grid-template-columns: repeat(4, 1fr); } }
+    .pc-flow-cell {
+      padding: 1.35rem;
+      border-bottom: 1px solid #e4e9f3;
+    }
+    @media (min-width: 768px) {
+      .pc-flow-cell { border-bottom: none; border-right: 1px solid #e4e9f3; }
+      .pc-flow-cell:last-child { border-right: none; }
+    }
+    .pc-flow-cell--goal { background-color: #eef1fa; }
+
+    /* フォーム（案C：左の濃紺帯を3段の情報モジュールで満たし、大きな空白をゼロに） */
+    .pc-form-section { background-color: #eef1f7; padding: 5.5rem 0; border-top: 4px solid var(--brand-navy-dark); }
+    .pc-form-aside {
+      background-color: var(--brand-navy-dark);
+      color: #ffffff;
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+    @media (min-width: 1024px) { .pc-form-aside { padding: 2.5rem 2.25rem; } }
+    .pc-aside-card {
+      background-color: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 1.15rem 1.25rem;
+      font-size: 0.8125rem;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#171B2A] antialiased">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 2xl:max-w-[90rem]">
+      <a href="#hero" class="flex items-center gap-2.5 sm:gap-3" aria-label="ブルスク興業株式会社 トップへ">
+        <img src="../assets/images/logo-mark.png" alt="ブルスク興業株式会社 ロゴマーク" width="120" height="162" class="h-9 w-auto shrink-0 sm:h-10" />
+        <span class="whitespace-nowrap text-base font-black tracking-tight text-brand-navy-dark sm:text-xl">
+          ブルスク興業<span class="hidden sm:inline">株式会社</span>
+        </span>
+      </a>
+      <nav aria-label="ページ内メニュー" class="hidden items-center gap-4 whitespace-nowrap text-[13px] font-bold text-slate-700 lg:flex xl:gap-6 xl:text-sm">
+        <a href="#reasons" class="transition hover:text-brand-navy">選ばれる理由</a>
+        <a href="#machines" class="transition hover:text-brand-navy">所有重機</a>
+        <a href="#works" class="transition hover:text-brand-navy">解体実績</a>
+        <a href="#buildings" class="transition hover:text-brand-navy">対応建物</a>
+        <a href="#flow" class="transition hover:text-brand-navy">解体の流れ</a>
+        <a href="#faq" class="transition hover:text-brand-navy">よくあるご質問</a>
+      </nav>
+      <a href="#estimate-form" data-cta="header" class="lp-btn-cta shrink-0 px-3.5 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm">
+        <span>無料で概算見積り相談</span>
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 10h10m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- FIRST VIEW（既存そのまま） -->
+    <section id="hero" class="lp-hero relative mx-auto min-h-[520px] max-w-[1920px] sm:min-h-[560px] lg:min-h-[600px]">
+      <img
+        src="../assets/images/hero-main.jpg"
+        alt="ブルスク興業株式会社の大型重機とダンプによるRC造建物解体・横浜みなとみらい背景イメージ"
+        width="1859"
+        height="846"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover object-[74%_center] md:object-right"
+      />
+      <div class="lp-hero-overlay absolute inset-0" aria-hidden="true"></div>
+      <div class="relative z-10 mx-auto flex min-h-[520px] max-w-6xl flex-col justify-center px-4 py-14 sm:min-h-[560px] sm:px-6 sm:py-16 lg:min-h-[600px] 2xl:max-w-[90rem]">
+        <div class="max-w-2xl 2xl:max-w-3xl">
+          <p class="mb-4 inline-flex items-center gap-2.5 text-xs font-bold tracking-wider text-brand-yellow sm:text-sm">
+            <span class="inline-block h-0.5 w-7 bg-brand-yellow" aria-hidden="true"></span>
+            <span>不動産会社・開発会社・施設ご担当者さまへ</span>
+          </p>
+          <h1 class="text-[1.55rem] font-black leading-[1.35] tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.28] 2xl:text-[3.25rem] 2xl:leading-[1.24]">
+            ビル・店舗・工場の解体。<br />
+            自社重機で、更地渡しまで。
+          </h1>
+          <p class="mt-5 max-w-xl text-sm leading-relaxed text-slate-100 sm:text-base sm:leading-7">
+            <!-- B-1（KEN案）：元の文言は「概算から更地渡しまで、一社で。」 -->
+            鉄骨造・RC造の解体に対応。大型重機とダンプを自社保有し、石綿の有資格者が在籍。概算から更地渡しまで、窓口は一つです。
+          </p>
+          <div class="mt-8 flex flex-col items-start gap-3">
+            <a href="#estimate-form" data-cta="hero" class="lp-btn-cta w-full px-6 py-4 text-base sm:w-auto sm:px-8 sm:py-4 sm:text-lg">
+              <span>無料で概算見積りのご相談</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <p class="inline-block rounded-md bg-brand-navy-deep/80 px-3.5 py-2 text-xs font-medium leading-relaxed text-white backdrop-blur-sm sm:text-sm">
+              住所と写真だけでもOK（構造・階数・広さが分かればより正確に）／〔〇〕営業日以内に回答
+            </p>
+          </div>
+        </div>
+      </div>
+      <p class="absolute right-3 bottom-2.5 z-10 rounded bg-brand-navy-deep/80 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm sm:right-5 sm:bottom-3">
+        ※写真はイメージです
+      </p>
+    </section>
+
+    <!-- B-3 ここから -->
+    <section aria-label="ブルスク興業の数字" class="pc-stats">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+        <div class="pc-stats-grid">
+          <a href="#machines" class="pc-stat-panel group">
+            <div class="pc-stat-digit pc-num">7<small>・</small>7<small>台</small></div>
+            <div class="pc-stat-meta">
+              <strong>ユンボ7台・ダンプ7台</strong>
+              <span>自社保有 <span class="text-brand-yellow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <div class="pc-stat-panel">
+            <div class="pc-stat-digit pc-num">3<small>名</small></div>
+            <div class="pc-stat-meta">
+              <strong>石綿含有建材調査者 3名</strong>
+              <span>在籍</span>
+            </div>
+          </div>
+          <div class="pc-stat-panel">
+            <div class="pc-stat-digit pc-num">8<small>都県</small></div>
+            <div class="pc-stat-meta">
+              <strong>産業廃棄物収集運搬</strong>
+              <span>8都県で許可</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- B-3 ここまで -->
+
+    <!-- COMPONENT 03: PAIN POINTS -->
+    <section id="pain-points" class="pc-pain-section">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+        <div class="max-w-2xl">
+          <p class="lp-section-eyebrow">CHALLENGES</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-brand-navy-dark sm:text-3xl">
+            こんなお悩みに
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            事業用不動産の取引や施設閉鎖に伴う大型解体。ご担当ごとの課題に合わせて概算をお出しします。
+          </p>
+        </div>
+
+        <div class="pc-pain-grid">
+          <article class="pc-pain-card">
+            <div class="pc-pain-head">
+              <span class="pc-pain-code pc-num">01</span>
+              <h3>売却・仲介のご担当</h3>
+            </div>
+            <div class="pc-pain-body">
+              <ul>
+                <li>店舗やビル付きの土地を更地で引き渡したいが、解体費と工期が読めず条件を詰めにくい</li>
+                <li>売主さま（法人）に紹介できる、近隣対応まで任せられる解体会社がほしい</li>
+              </ul>
+            </div>
+            <div class="pc-pain-foot">
+              <a href="#estimate-form" data-select-role="売却・仲介のご担当">
+                <span>売却・仲介の条件で概算を相談する</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pc-pain-card">
+            <div class="pc-pain-head">
+              <span class="pc-pain-code pc-num">02</span>
+              <h3>仕入れ・購入検討のご担当</h3>
+            </div>
+            <div class="pc-pain-body">
+              <ul>
+                <li>買うかどうかの判断までに、非木造の建物の解体費と工期の目安が早くほしい</li>
+                <li>アスベスト、地下構造物、地中埋設物など、買ったあとの追加費用が怖い</li>
+              </ul>
+            </div>
+            <div class="pc-pain-foot">
+              <a href="#estimate-form" data-select-role="仕入れ・購入検討のご担当">
+                <span>仕入れ検討の条件で概算を相談する</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pc-pain-card">
+            <div class="pc-pain-head">
+              <span class="pc-pain-code pc-num">03</span>
+              <h3>施設・総務のご担当</h3>
+            </div>
+            <div class="pc-pain-body">
+              <ul>
+                <li>閉鎖した店舗・工場・事業所を解体して、土地を売るか活用したい</li>
+                <li>稼働中の周辺施設や近隣に配慮して進めてほしい</li>
+              </ul>
+            </div>
+            <div class="pc-pain-foot">
+              <a href="#estimate-form" data-select-role="施設・総務のご担当">
+                <span>施設・総務の条件で概算を相談する</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENT 04: REASONS -->
+    <section id="reasons" class="pc-reasons-section">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+        <div class="max-w-2xl">
+          <p class="lp-section-eyebrow">WHY BRUSK</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-brand-navy-dark sm:text-3xl">
+            ブルスク興業が選ばれる理由
+          </h2>
+        </div>
+
+        <div class="pc-reasons-grid">
+          <article class="pc-reason-mod">
+            <div class="pc-reason-data pc-num">
+              <span class="pc-reason-data-label">REASON 01</span>
+              <div class="pc-reason-data-val">ユンボ<strong>7</strong>台<br />ダンプ<strong>7</strong>台</div>
+            </div>
+            <div class="pc-reason-copy">
+              <h3>重機とダンプを自社で保有</h3>
+              <p>
+                ユンボ7台（最大CAT320）、ダンプ7台（3t〜8t）。重機のレンタル代がかからず、段取りも自社で組めます。
+              </p>
+              <a href="#machines" class="mt-3 inline-flex items-center gap-1.5 text-sm font-black text-brand-navy hover:underline">
+                <span>保有機の一覧を見る</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pc-reason-mod">
+            <div class="pc-reason-data pc-reason-data--deep pc-num">
+              <span class="pc-reason-data-label">REASON 02</span>
+              <div class="pc-reason-data-val">調査者<strong>3</strong>名<br />主任者<strong>4</strong>名・従事者<strong>5</strong>名</div>
+            </div>
+            <div class="pc-reason-copy">
+              <h3>アスベストの有資格者が社内に在籍</h3>
+              <p>
+                石綿含有建材調査者3名、石綿作業主任者4名、石綿作業従事者5名。
+              </p>
+            </div>
+          </article>
+
+          <article class="pc-reason-mod">
+            <div class="pc-reason-data pc-reason-data--deep pc-num">
+              <span class="pc-reason-data-label">REASON 03</span>
+              <div class="pc-reason-data-val"><strong>8</strong>都県<br />許可取得</div>
+            </div>
+            <div class="pc-reason-copy">
+              <h3>廃材の運搬まで自社で</h3>
+              <p>
+                産業廃棄物収集運搬業の許可を、神奈川・東京・埼玉・千葉・栃木・静岡・茨城・群馬の8都県で取得。
+              </p>
+            </div>
+          </article>
+
+          <article class="pc-reason-mod">
+            <div class="pc-reason-data pc-num">
+              <span class="pc-reason-data-label">REASON 04</span>
+              <div class="pc-reason-data-val"><strong>2</strong>級土木<br />施工管理技士</div>
+            </div>
+            <div class="pc-reason-copy">
+              <h3>見積から近隣挨拶まで同じ担当が</h3>
+              <p>
+                2級土木施工管理技士のスタッフが、見積・近隣へのご挨拶・施工管理まで一貫して担当。
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="lp-real-photo-group mt-8 grid grid-cols-1 gap-5 md:grid-cols-2" data-has-photo="false">
+          <figure class="overflow-hidden border border-slate-200 bg-white">
+            <div class="aspect-[5/3] w-full overflow-hidden bg-slate-100">
+              <!-- <img src="../assets/images/staff-01.jpg" alt="見積から施工管理まで一貫対応するブルスク興業の担当スタッフ" width="1000" height="600" loading="eager" class="h-full w-full object-cover" /> -->
+            </div>
+            <figcaption class="px-4 py-3 text-xs font-medium text-slate-600">
+              2級土木施工管理技士・石綿有資格者が社内一貫対応
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENT 04b: MACHINES（精密カタログパネル） -->
+    <section id="machines" class="pc-machines-section">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+        <div class="pc-machines-top">
+          <div class="max-w-2xl">
+            <p class="lp-section-eyebrow">OUR MACHINES</p>
+            <h2 class="mt-2 text-2xl font-black tracking-tight text-brand-navy-dark sm:text-3xl">
+              自社保有の重機・ダンプ
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+              ユンボ7台・ダンプ7台を、すべて自社で保有しています。重機のレンタル代がかからず、段取りも自社で組めます。
+            </p>
+          </div>
+          <div class="pc-total-strip pc-num">
+            <div class="pc-total-pill">
+              <span>ユンボ</span>
+              <strong>7<small>台</small></strong>
+            </div>
+            <div class="pc-total-pill">
+              <span>ダンプ</span>
+              <strong>7<small>台</small></strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- ユンボパネル -->
+        <div class="pc-catalog-panel">
+          <div class="pc-panel-head">
+            <h3>
+              <span>ユンボ（油圧ショベル）</span>
+              <span class="pc-panel-head-num pc-num">7台</span>
+            </h3>
+            <span class="hidden text-xs font-bold text-slate-300 sm:inline">機種・台数一覧</span>
+          </div>
+          <div class="pc-panel-body">
+            <div class="pc-yunbo-grid">
+              <div class="pc-yunbo-photos">
+                <figure class="pc-ycard" data-has-photo="true">
+                  <div class="pc-yphoto">
+                    <img src="../assets/images/machine-yunbo-01.jpg" alt="ブルスク興業が自社保有するユンボ（実写真）" width="226" height="226" loading="eager" />
+                  </div>
+                  <figcaption class="lp-machine-model" data-model=""></figcaption>
+                </figure>
+                <figure class="pc-ycard" data-has-photo="true">
+                  <div class="pc-yphoto">
+                    <img src="../assets/images/machine-yunbo-02.jpg" alt="ブルスク興業が自社保有するユンボ（実写真）" width="226" height="226" loading="eager" />
+                  </div>
+                  <figcaption class="lp-machine-model" data-model=""></figcaption>
+                </figure>
+                <figure class="pc-ycard" data-has-photo="true">
+                  <div class="pc-yphoto">
+                    <img src="../assets/images/machine-yunbo-03.jpg" alt="ブルスク興業が自社保有するユンボ（実写真）" width="226" height="226" loading="eager" />
+                  </div>
+                  <figcaption class="lp-machine-model" data-model=""></figcaption>
+                </figure>
+                <figure class="pc-ycard" data-has-photo="true">
+                  <div class="pc-yphoto">
+                    <img src="../assets/images/machine-yunbo-04.jpg" alt="ブルスク興業が自社保有するユンボ（実写真）" width="226" height="226" loading="eager" />
+                  </div>
+                  <figcaption class="lp-machine-model" data-model=""></figcaption>
+                </figure>
+                <figure class="pc-ycard" data-has-photo="false">
+                  <div class="pc-yphoto">
+                    <img src="../assets/images/machine-yunbo-05.jpg" alt="ブルスク興業が自社保有するユンボ（実写真）" width="226" height="226" loading="eager" />
+                  </div>
+                  <figcaption class="lp-machine-model" data-model=""></figcaption>
+                </figure>
+                <figure class="pc-ycard" data-has-photo="false">
+                  <div class="pc-yphoto">
+                    <img src="../assets/images/machine-yunbo-06.jpg" alt="ブルスク興業が自社保有するユンボ（実写真）" width="226" height="226" loading="eager" />
+                  </div>
+                  <figcaption class="lp-machine-model" data-model=""></figcaption>
+                </figure>
+                <figure class="pc-ycard" data-has-photo="false">
+                  <div class="pc-yphoto">
+                    <img src="../assets/images/machine-yunbo-07.jpg" alt="ブルスク興業が自社保有するユンボ（実写真）" width="226" height="226" loading="eager" />
+                  </div>
+                  <figcaption class="lp-machine-model" data-model=""></figcaption>
+                </figure>
+              </div>
+
+              <div>
+                <table class="pc-spec-table">
+                  <caption class="sr-only">自社保有ユンボの機種と台数</caption>
+                  <thead class="sr-only"><tr><th scope="col">機種</th><th scope="col">台数</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">CAT 320-07-GLCT8S2D</th><td>1台</td></tr>
+                    <tr><th scope="row">CAT 312E</th><td>1台</td></tr>
+                    <tr><th scope="row">CAT 308CR-07-GMDT4B</th><td>1台</td></tr>
+                    <tr><th scope="row">CAT 305.5E2CR</th><td>2台</td></tr>
+                    <tr><th scope="row">CAT 303ECR</th><td>1台</td></tr>
+                    <tr><th scope="row">HITACHI ZX40U-5B</th><td>1台</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ダンプパネル -->
+        <div class="pc-catalog-panel">
+          <div class="pc-panel-head">
+            <h3>
+              <span>ダンプ</span>
+              <span class="pc-panel-head-num pc-num">7台</span>
+            </h3>
+            <span class="hidden text-xs font-bold text-slate-300 sm:inline">写真は保有ダンプ7台のうち4台です</span>
+          </div>
+          <div class="pc-panel-body">
+            <div class="pc-dump-catalog">
+              <div class="flex flex-col gap-5">
+                <figure class="pc-dump-card">
+                  <div class="pc-dump-img pc-dump-img--wide">
+                    <img src="./assets/machine-dump-02-balanced.jpg" alt="ブルスク興業のダンプ3台（いすゞ フォワード、日野 デュトロ、いすゞ エルフ）の実写真" width="1600" height="900" loading="eager" />
+                  </div>
+                  <figcaption>左から　いすゞ フォワード（6トン車）／日野 デュトロ（3トン車）／いすゞ エルフ（3トン車）</figcaption>
+                </figure>
+
+                <table class="pc-spec-table">
+                  <caption class="sr-only">自社保有ダンプの車種と台数</caption>
+                  <thead class="sr-only"><tr><th scope="col">車種</th><th scope="col">台数</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">FUSO ローダーダンプ（8トン車）</th><td>1台</td></tr>
+                    <tr><th scope="row">いすゞ フォワード（6トン車）</th><td>1台</td></tr>
+                    <tr><th scope="row">日野 アームロール（4トン車）</th><td>1台</td></tr>
+                    <tr><th scope="row">いすゞ エルフ（3トン車）</th><td>3台</td></tr>
+                    <tr><th scope="row">日野 デュトロ（3トン車）</th><td>1台</td></tr>
+                  </tbody>
+                </table>
+                <p class="text-xs text-slate-500">写真は保有ダンプ7台のうち4台です。全7台は上の一覧のとおりです。</p>
+              </div>
+
+              <figure class="pc-dump-card">
+                <div class="pc-dump-img pc-dump-img--sq">
+                  <img src="../assets/images/machine-dump-01.jpg" alt="ブルスク興業のFUSO ローダーダンプ（8トン車）の実写真" width="900" height="900" loading="eager" />
+                </div>
+                <figcaption>FUSO ローダーダンプ（8トン車）</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-6 text-xs text-slate-500">機種と台数は、ブルスク興業ホームページ「自社保有重機＆ダンプ」の掲載内容です。</p>
+      </div>
+    </section>
+
+
+    <!-- B-2（KEN案）：解体実績を「対応できる建物」より前に移動 -->
+    <section id="works" class="pc-works-section">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+        <div class="max-w-2xl">
+          <p class="lp-section-eyebrow">TRACK RECORD</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-brand-navy-dark sm:text-3xl">解体実績</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            鉄骨造・RC造の店舗、ビル、ガソリンスタンドなど、非木造の解体実績です。
+          </p>
+        </div>
+        
+        <div class="pc-works-grid">
+          <!-- 実績カード1：〔神奈川県 大型商業施設〕（内容確定まで非表示：公開時に data-published="true" へ変更） -->
+          <article class="lp-card-work pc-work-card" data-published="false" data-has-photo="false">
+            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
+              <!-- <img src="../assets/images/works-01.jpg" alt="神奈川県の大型商業施設 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+            </div>
+            <div class="pc-work-inner">
+              <div class="pc-work-head">
+                <span class="pc-work-tag">〔構造・規模〕</span>
+                <h3>〔神奈川県 大型商業施設〕</h3>
+              </div>
+              <dl class="pc-work-metrics">
+                <div><dt>構造・規模</dt><dd><strong>〔構造・規模〕</strong></dd></div>
+                <div><dt>実働日数</dt><dd><strong>〔日数〕</strong></dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 実績カード2：〔工場〕（内容確定まで非表示：公開時に data-published="true" へ変更） -->
+          <article class="lp-card-work pc-work-card" data-published="false" data-has-photo="false">
+            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
+              <!-- <img src="../assets/images/works-02.jpg" alt="工場 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+            </div>
+            <div class="pc-work-inner">
+              <div class="pc-work-head">
+                <span class="pc-work-tag">〔構造・規模〕</span>
+                <h3>〔工場〕</h3>
+              </div>
+              <dl class="pc-work-metrics">
+                <div><dt>構造・規模</dt><dd><strong>〔構造・規模〕</strong></dd></div>
+                <div><dt>実働日数</dt><dd><strong>〔日数〕</strong></dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 実績カード3：千葉市稲毛区（205坪） -->
+          <article class="lp-card-work pc-work-card" data-published="true" data-has-photo="false">
+            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
+              <!-- <img src="../assets/images/works-03.jpg" alt="千葉市稲毛区 鉄骨造205坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+            </div>
+            <div class="pc-work-inner">
+              <div class="pc-work-head">
+                <span class="pc-work-tag">鉄骨造</span>
+                <h3>千葉市稲毛区</h3>
+              </div>
+              <dl class="pc-work-metrics">
+                <div><dt>構造・規模</dt><dd><strong>205</strong><span>坪</span></dd></div>
+                <div><dt>実働日数</dt><dd><strong>24</strong><span>日</span></dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 実績カード4：横須賀市 ガソリンスタンド（169坪） -->
+          <article class="lp-card-work pc-work-card" data-published="true" data-has-photo="false">
+            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
+              <!-- <img src="../assets/images/works-04.jpg" alt="横須賀市 ガソリンスタンド169坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+            </div>
+            <div class="pc-work-inner">
+              <div class="pc-work-head">
+                <span class="pc-work-tag">地下タンク撤去・土壌調査・埋戻しまで</span>
+                <h3>横須賀市 ガソリンスタンド</h3>
+              </div>
+              <dl class="pc-work-metrics">
+                <div><dt>構造・規模</dt><dd><strong>169</strong><span>坪</span></dd></div>
+                <div><dt>実働日数</dt><dd><strong>76</strong><span>日</span></dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 実績カード5：横浜市都筑区（165坪） -->
+          <article class="lp-card-work pc-work-card" data-published="true" data-has-photo="false">
+            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
+              <!-- <img src="../assets/images/works-05.jpg" alt="横浜市都筑区 鉄骨造3階165坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+            </div>
+            <div class="pc-work-inner">
+              <div class="pc-work-head">
+                <span class="pc-work-tag">鉄骨造3階</span>
+                <h3>横浜市都筑区</h3>
+              </div>
+              <dl class="pc-work-metrics">
+                <div><dt>構造・規模</dt><dd><strong>165</strong><span>坪</span></dd></div>
+                <div><dt>実働日数</dt><dd><strong>39</strong><span>日</span></dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 実績カード6：千葉市美浜区（幕張）店舗（160坪） -->
+          <article class="lp-card-work pc-work-card" data-published="true" data-has-photo="false">
+            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
+              <!-- <img src="../assets/images/works-06.jpg" alt="千葉市美浜区（幕張）店舗 重量鉄骨造160坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+            </div>
+            <div class="pc-work-inner">
+              <div class="pc-work-head">
+                <span class="pc-work-tag">重量鉄骨造</span>
+                <h3>千葉市美浜区（幕張）店舗</h3>
+              </div>
+              <dl class="pc-work-metrics">
+                <div><dt>構造・規模</dt><dd><strong>160</strong><span>坪</span></dd></div>
+                <div><dt>実働日数</dt><dd><strong>30</strong><span>日</span></dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 実績カード7：東京都町田市（43坪） -->
+          <article class="lp-card-work pc-work-card" data-published="true" data-has-photo="false">
+            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
+              <!-- <img src="../assets/images/works-07.jpg" alt="東京都町田市 RC造43坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+            </div>
+            <div class="pc-work-inner">
+              <div class="pc-work-head">
+                <span class="pc-work-tag">RC造</span>
+                <h3>東京都町田市</h3>
+              </div>
+              <dl class="pc-work-metrics">
+                <div><dt>構造・規模</dt><dd><strong>43</strong><span>坪</span></dd></div>
+                <div><dt>実働日数</dt><dd><strong>19</strong><span>日</span></dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-12 border-l-4 border-brand-yellow bg-brand-navy-dark px-6 py-8 text-white sm:flex sm:items-center sm:justify-between sm:px-10">
+          <div>
+            <p class="text-xs font-bold tracking-wider text-brand-yellow">ESTIMATE</p>
+            <p class="mt-1 text-lg font-black sm:text-xl">ご検討中の物件、まずは概算からご確認いただけます。</p>
+            <p class="mt-1 text-xs text-slate-200 sm:text-sm">住所と写真だけでも対応可能。構造・階数・広さが分かれば、より正確な概算をお出しします／〔〇〕営業日以内にメールで回答します。</p>
+          </div>
+          <div class="mt-5 sm:mt-0 sm:shrink-0">
+            <a href="#estimate-form" data-cta="mid-works" class="lp-btn-cta w-full px-6 py-3.5 text-sm sm:w-auto sm:text-base">
+              <span>無料で概算見積りのご相談</span><span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="buildings" class="pc-buildings-section">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+        <div class="max-w-2xl">
+          <p class="lp-section-eyebrow">BUILDING TYPES</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-brand-navy-dark sm:text-3xl">こんな建物の解体にも対応します</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            鉄骨造・RC造の大型施設や商業店舗、特殊設備を伴う物件まで幅広く対応しています。
+          </p>
+        </div>
+        <div class="pc-buildings-grid">
+          <article class="lp-card-building pc-b-card pc-b-top" data-has-record="true">
+            <span class="lp-badge-record">施工実績あり</span>
+            <div class="pc-b-photo">
+              <img src="../assets/images/gen-factory.jpg" alt="鉄骨造の工場・倉庫の外観イメージ" width="900" height="600" loading="eager" />
+            </div>
+            <div class="pc-b-cap">
+              <h3>工場</h3>
+            </div>
+          </article>
+          <article class="lp-card-building pc-b-card pc-b-top" data-has-record="false">
+            <span class="lp-badge-record">施工実績あり</span>
+            <div class="pc-b-photo">
+              <img src="../assets/images/gen-commercial.jpg" alt="大型商業施設の外観イメージ" width="900" height="600" loading="eager" />
+            </div>
+            <div class="pc-b-cap">
+              <h3>大型商業施設</h3>
+            </div>
+          </article>
+          <article class="lp-card-building pc-b-card pc-b-top" data-has-record="true">
+            <span class="lp-badge-record">施工実績あり</span>
+            <div class="pc-b-photo">
+              <img src="../assets/images/gen-building.jpg" alt="RC造・鉄骨造のオフィス・商業ビルの外観イメージ" width="900" height="600" loading="eager" />
+            </div>
+            <div class="pc-b-cap">
+              <h3>ビル</h3>
+            </div>
+          </article>
+          <article class="lp-card-building pc-b-card pc-b-bot" data-has-record="true">
+            <span class="lp-badge-record">施工実績あり</span>
+            <div class="pc-b-photo">
+              <img src="../assets/images/gen-gas-station.jpg" alt="ガソリンスタンドの外観イメージ" width="900" height="600" loading="eager" />
+            </div>
+            <div class="pc-b-cap">
+              <h3>ガソリンスタンド</h3>
+            </div>
+          </article>
+          <article class="lp-card-building pc-b-card pc-b-bot" data-has-record="false">
+            <span class="lp-badge-record">施工実績あり</span>
+            <div class="pc-b-photo">
+              <img src="../assets/images/gen-pachinko.jpg" alt="パチンコ店・大型遊戯施設の外観イメージ" width="900" height="600" loading="eager" />
+            </div>
+            <div class="pc-b-cap">
+              <h3>パチンコ店</h3>
+            </div>
+          </article>
+          <article class="lp-card-building pc-b-card pc-b-bot" data-has-record="false">
+            <span class="lp-badge-record">施工実績あり</span>
+            <div class="pc-b-photo">
+              <img src="../assets/images/gen-convenience.jpg" alt="ロードサイド型コンビニエンスストアの外観イメージ" width="900" height="600" loading="eager" />
+            </div>
+            <div class="pc-b-cap">
+              <h3>コンビニエンスストア</h3>
+            </div>
+          </article>
+          <article class="lp-card-building pc-b-card pc-b-bot pc-b-last" data-has-record="false">
+            <span class="lp-badge-record">施工実績あり</span>
+            <div class="pc-b-photo">
+              <img src="../assets/images/gen-apartment.jpg" alt="RC造・鉄骨造のアパート・マンションの外観イメージ" width="900" height="600" loading="eager" />
+            </div>
+            <div class="pc-b-cap">
+              <h3>アパート・マンション</h3>
+            </div>
+          </article>
+        </div>
+        <p class="mt-4 text-right text-xs text-slate-500">※写真はイメージです</p>
+      </div>
+    </section>
+
+    <section id="flow" class="pc-flow-section">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+        <div class="max-w-2xl">
+          <p class="lp-section-eyebrow">PROCESS</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-brand-navy-dark sm:text-3xl">概算から更地渡しまでの流れ</h2>
+        </div>
+        <!-- B-4 ここから -->
+        <div class="pc-flow-box">
+          <h3 class="pc-flow-head">概算まで <span class="ml-1 text-xs font-medium text-slate-600">（ここまでは<span data-pending="free">費用・</span>ご依頼の義務はありません）</span></h3>
+          <ol class="pc-flow-grid pc-flow-grid--3">
+            <li class="pc-flow-cell"><span class="lp-step-number">01</span><p class="mt-3 text-sm font-bold text-slate-800">フォームで概算見積りを相談<span class="mt-1 block text-xs font-normal text-slate-600">（住所・写真だけでも可）</span></p></li>
+            <li class="pc-flow-cell"><span class="lp-step-number">02</span><p class="mt-3 text-sm font-bold text-slate-800">〔〇〕営業日以内に概算をメールでお送り</p></li>
+            <li class="pc-flow-cell"><span class="lp-step-number">03</span><p class="mt-3 text-sm font-bold text-slate-800">担当からお電話でご説明。必要なら現地調査</p></li>
+          </ol>
+        </div>
+        <div class="pc-flow-box">
+          <h3 class="pc-flow-head pc-flow-head--dark">正式なご依頼のあと</h3>
+          <ol start="4" class="pc-flow-grid pc-flow-grid--4">
+            <li class="pc-flow-cell"><span class="lp-step-number">04</span><p class="mt-3 text-sm font-bold text-slate-800">現地調査のうえ正式なお見積</p></li>
+            <li class="pc-flow-cell"><span class="lp-step-number">05</span><p class="mt-3 text-sm font-bold text-slate-800">石綿の事前調査、届出、近隣へのご挨拶</p></li>
+            <li class="pc-flow-cell"><span class="lp-step-number">06</span><p class="mt-3 text-sm font-bold text-slate-800">解体・廃材の搬出</p></li>
+            <li class="pc-flow-cell pc-flow-cell--goal"><span class="lp-step-number">07</span><p class="mt-3 text-sm font-black text-brand-navy-dark">更地でお引き渡し</p></li>
+          </ol>
+        </div>
+        <!-- B-4 ここまで -->
+      </div>
+    </section>
+
+    <section id="company" class="bg-brand-navy-deep py-20 text-white">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+        <div class="max-w-2xl">
+          <p class="lp-section-eyebrow lp-section-eyebrow--on-dark">LICENSES &amp; COMPANY</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">許可・資格・会社情報</h2>
+        </div>
+        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="border border-white/15 bg-white/5 p-6 sm:p-8 lg:col-span-7">
+            <h3 class="text-sm font-bold tracking-wider text-brand-yellow">保有許可・認証</h3>
+            <dl class="mt-5 divide-y divide-white/15 text-sm">
+              <div class="py-3.5 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt class="font-bold text-slate-300">建設業許可</dt>
+                <dd class="mt-1 font-medium text-white sm:col-span-2 sm:mt-0">神奈川県知事許可（般-4）第89992号（建築・解体・土木）</dd>
+              </div>
+              <div class="py-3.5 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt class="font-bold text-slate-300">産業廃棄物収集運搬業</dt>
+                <dd class="mt-1 font-medium text-white sm:col-span-2 sm:mt-0">8都県（神奈川・東京・埼玉・千葉・栃木・静岡・茨城・群馬）</dd>
+              </div>
+              <!-- B-5（KEN案）ここから：資格者・設立。外すときはこの2行を削除 -->
+              <div class="py-3.5 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt class="font-bold text-slate-300">資格者</dt>
+                <dd class="mt-1 font-medium leading-relaxed text-white sm:col-span-2 sm:mt-0">石綿含有建材調査者 3名／石綿作業主任者 4名／石綿作業従事者 5名／車両系建設機械（解体用） 3名／2級土木施工管理技士 在籍</dd>
+              </div>
+              <div class="py-3.5 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt class="font-bold text-slate-300">設立</dt>
+                <dd class="mt-1 font-medium text-white sm:col-span-2 sm:mt-0">2016年</dd>
+              </div>
+              <!-- B-5 ここまで -->
+              <div class="py-3.5 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt class="font-bold text-slate-300">認証</dt>
+                <dd class="mt-1 font-medium text-white sm:col-span-2 sm:mt-0">横浜市 Y-SDGs 認証</dd>
+              </div>
+</dl>
+          </div>
+          <div class="border border-white/15 bg-white/5 p-6 sm:p-8 lg:col-span-5">
+            <h3 class="text-sm font-bold tracking-wider text-brand-yellow">対応エリア・本社</h3>
+            <dl class="mt-5 divide-y divide-white/15 text-sm">
+              <div class="py-3.5">
+                <dt class="font-bold text-slate-300">対応エリア</dt>
+                <dd class="mt-1.5 leading-relaxed text-white">神奈川・東京・千葉・埼玉を中心に、群馬・栃木・茨城・静岡も対応</dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-bold text-slate-300">本社</dt>
+                <dd class="mt-1.5 leading-relaxed text-white">
+                  ブルスク興業株式会社<br />
+                  〒241-0032 神奈川県横浜市旭区今宿東町1478-11-201
+                </dd>
+              </div>
+              <div class="py-3.5">
+                <dt class="font-bold text-slate-300">お電話でのお問い合わせ</dt>
+                <dd class="mt-1.5">
+                  <a href="tel:0459582515" class="inline-flex items-center gap-2 text-lg font-black tracking-wide text-brand-yellow hover:underline">
+                    <span>TEL 045-958-2515</span>
+                  </a>
+                  <p class="mt-1 text-sm text-slate-300">FAX 045-330-5818</p>
+                  <p class="mt-0.5 text-sm text-slate-300">メール <a href="mailto:info@brusk.co.jp" class="text-white underline underline-offset-2 hover:text-brand-yellow">info@brusk.co.jp</a></p>
+                </dd>
+              </div>
+</dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="bg-white py-20">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:gap-12 2xl:max-w-[90rem]">
+        <div class="lg:sticky lg:top-24 lg:self-start">
+          <p class="lp-section-eyebrow">FAQ</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight text-brand-navy-dark sm:text-3xl">よくあるご質問</h2>
+          <p class="mt-3 hidden text-sm leading-relaxed text-slate-600 lg:block">
+            ここにないご質問は、フォームの「ご要望・備考」欄か、お電話でお気軽にどうぞ。
+          </p>
+          <a href="tel:0459582515" class="mt-4 hidden items-center gap-2 text-lg font-black tracking-wide text-brand-navy hover:underline lg:inline-flex">TEL 045-958-2515</a>
+        </div>
+        <div class="space-y-3.5 lg:col-span-2">
+          <details class="lp-faq-item" name="faq">
+            <summary class="lp-faq-summary">
+              <span>Q. 概算は無料ですか？</span>
+              <span class="lp-faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body text-sm sm:text-[0.9375rem]">
+              はい、お見積りは無料です（ブルスク興業ホームページ「よくあるご質問」より）。原則、お客さまの承諾なく追加料金が発生することはありません。
+            </div>
+          </details>
+          <details class="lp-faq-item" name="faq">
+            <summary class="lp-faq-summary">
+              <span>Q. 図面がなくても概算は出せますか？</span>
+              <span class="lp-faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body text-sm sm:text-[0.9375rem]">〔確認後に記入〕</div>
+          </details>
+          <details class="lp-faq-item" name="faq">
+            <summary class="lp-faq-summary">
+              <span>Q. 概算と正式見積で、金額はどれくらい変わりますか？</span>
+              <span class="lp-faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body text-sm sm:text-[0.9375rem]">〔確認後に記入〕</div>
+          </details>
+          <details class="lp-faq-item" name="faq">
+            <summary class="lp-faq-summary">
+              <span>Q. 石綿（アスベスト）の調査費は見積に含まれますか？</span>
+              <span class="lp-faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body text-sm sm:text-[0.9375rem]">〔確認後に記入〕</div>
+          </details>
+          <details class="lp-faq-item" name="faq">
+            <summary class="lp-faq-summary">
+              <span>Q. 什器・設備・残置物が残っていても依頼できますか？</span>
+              <span class="lp-faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body text-sm sm:text-[0.9375rem]">
+              はい、ご依頼いただけます。残置物の整理・回収は、当社の提携先の専門会社で速やかに対応いたします。
+            </div>
+          </details>
+          <details class="lp-faq-item" name="faq">
+            <summary class="lp-faq-summary">
+              <span>Q. 地中埋設物が出たときはどうなりますか？</span>
+              <span class="lp-faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body text-sm sm:text-[0.9375rem]">
+              工事開始後にコンクリート塊などの地中障害物が見つかった場合は、速やかに状況をご報告し、ご相談のうえで対応いたします。原則、お客さまの承諾なく追加料金が発生することはありません。
+            </div>
+          </details>
+</div>
+      </div>
+    </section>
+
+    <section id="estimate-form" class="pc-form-section">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+        <div class="border-2 border-brand-navy-dark bg-white shadow-xl lg:grid lg:grid-cols-3">
+          <div class="pc-form-aside lg:col-span-1">
+            <div>
+              <p class="lp-section-eyebrow lp-section-eyebrow--on-dark">FREE ESTIMATE</p>
+              <h2 class="mt-2 text-2xl font-black tracking-tight sm:text-3xl lg:text-[1.75rem] lg:leading-snug">無料で概算見積りのご相談</h2>
+              <p class="mt-3 text-sm leading-relaxed text-slate-200">
+                住所と写真だけでも概算をお出しします。構造・階数・広さ（延床面積）もご記入いただくと、概算がより正確になります。分かる範囲で構いません。
+              </p>
+              <ol class="mt-6 space-y-3 border-t border-white/20 pt-6 text-sm">
+                <li class="flex gap-3"><span class="lp-form-step">1</span><span>このフォームから送信</span></li>
+                <li class="flex gap-3"><span class="lp-form-step">2</span><span>〔〇〕営業日以内に、概算をメールでお送りします</span></li>
+                <li class="flex gap-3"><span class="lp-form-step">3</span><span>担当からお電話でご説明。必要なら現地調査へ</span></li>
+              </ol>
+            </div>
+
+            <div class="space-y-3">
+              <div class="pc-aside-card">
+                <p class="font-bold text-brand-yellow">対応エリア</p>
+                <p class="mt-1 leading-relaxed text-slate-200">神奈川・東京・千葉・埼玉を中心に、群馬・栃木・茨城・静岡も対応</p>
+              </div>
+              <div class="pc-aside-card">
+                <p class="font-bold text-brand-yellow">自社保有・有資格者</p>
+                <p class="mt-1 leading-relaxed text-slate-200">ユンボ7台・ダンプ7台自社保有／石綿含有建材調査者3名・2級土木施工管理技士在籍</p>
+              </div>
+              <div class="pc-aside-card">
+                <p class="font-bold text-brand-yellow">保有許可</p>
+                <p class="mt-1 leading-relaxed text-slate-200">神奈川県知事許可（般-4）第89992号（建築・解体・土木）／産業廃棄物収集運搬業 8都県</p>
+              </div>
+            </div>
+
+            <div class="border-t border-white/20 pt-5">
+              <p class="text-xs font-bold text-slate-300">お電話でも承ります</p>
+              <a href="tel:0459582515" class="mt-1 inline-block text-xl font-black tracking-wide text-brand-yellow hover:underline">TEL 045-958-2515</a>
+              <p class="mt-1 text-xs text-slate-300">FAX 045-330-5818 ／ info@brusk.co.jp</p>
+              <p class="mt-1 text-xs text-slate-300">〒241-0032 神奈川県横浜市旭区今宿東町1478-11-201</p>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-10 lg:col-span-2">
+            <!-- 送信完了メッセージ（初期状態は非表示） -->
+            <div
+              id="form-success-message"
+              tabindex="-1"
+              role="status"
+              aria-live="polite"
+              class="hidden rounded-xl border-2 border-brand-navy bg-brand-navy-light/60 p-6 text-center sm:p-10"
+            >
+              <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-navy text-brand-yellow">
+                <svg class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42 0l-3.8-3.825a1 1 0 0 1 1.418-1.41l3.09 3.11 6.492-6.533a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <h3 class="mt-4 text-xl font-black text-brand-navy-dark">
+                概算見積りのご相談を受け付けました
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                ご相談ありがとうございます。〔〇〕営業日以内に概算をメールでお送りします。内容の確認のため、担当からお電話することがあります。
+              </p>
+            </div>
+
+            <!-- 概算見積フォーム本体 -->
+            <!-- 【本番差し替えメモ】送信先URLが決まったら action 属性、または assets/js/main.js 内の fetch() 先を変更してください -->
+            <form id="estimate-request-form" action="#" method="post" enctype="multipart/form-data" novalidate class="space-y-8">
+              <!-- エラーサマリー -->
+              <div
+                id="form-error-summary"
+                role="alert"
+                class="hidden rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm font-bold text-red-800"
+              ></div>
+
+              <!-- STEP 1: ご担当者区分（最初に選択） -->
+              <fieldset>
+                <legend class="text-sm font-black text-brand-navy-dark sm:text-base">
+                  まず、ご相談者さまの立場をお選びください<span class="lp-badge-required">必須</span>
+                </legend>
+                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div class="lp-role-option">
+                    <input
+                      type="radio"
+                      id="role-sales"
+                      name="inquiry_role"
+                      value="売却・仲介のご担当"
+                      checked
+                      required
+                    />
+                    <label for="role-sales">
+                      <span class="text-sm">売却・仲介のご担当</span>
+                      <span class="lp-role-sub mt-0.5 text-[11px] font-medium text-slate-500">仲介会社・売主代理など</span>
+                    </label>
+                  </div>
+
+                  <div class="lp-role-option">
+                    <input
+                      type="radio"
+                      id="role-purchase"
+                      name="inquiry_role"
+                      value="仕入れ・購入検討のご担当"
+                    />
+                    <label for="role-purchase">
+                      <span class="text-sm">仕入れ・購入検討のご担当</span>
+                      <span class="lp-role-sub mt-0.5 text-[11px] font-medium text-slate-500">開発・デベロッパーなど</span>
+                    </label>
+                  </div>
+
+                  <div class="lp-role-option">
+                    <input
+                      type="radio"
+                      id="role-facility"
+                      name="inquiry_role"
+                      value="施設・総務のご担当"
+                    />
+                    <label for="role-facility">
+                      <span class="text-sm">施設・総務のご担当</span>
+                      <span class="lp-role-sub mt-0.5 text-[11px] font-medium text-slate-500">店舗・工場の所有企業など</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- STEP 2: 必須項目（ご連絡先・物件所在地） -->
+              <div class="space-y-5 border-t border-slate-200 pt-7">
+                <h3 class="text-base font-black text-brand-navy-dark">
+                  ご連絡先・物件所在地（必須）
+                </h3>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="company-name" class="block text-sm font-bold text-slate-800">
+                      会社名<span class="lp-badge-required">必須</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="company-name"
+                      name="company_name"
+                      autocomplete="organization"
+                      required
+                      aria-required="true"
+                      placeholder="例：株式会社〇〇不動産"
+                      class="lp-input mt-1.5"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="contact-name" class="block text-sm font-bold text-slate-800">
+                      ご担当者名<span class="lp-badge-required">必須</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="contact_name"
+                      autocomplete="name"
+                      required
+                      aria-required="true"
+                      placeholder="例：横浜 太郎"
+                      class="lp-input mt-1.5"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="phone" class="block text-sm font-bold text-slate-800">
+                      電話番号<span class="lp-badge-required">必須</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      autocomplete="tel"
+                      required
+                      aria-required="true"
+                      placeholder="例：045-000-0000"
+                      class="lp-input mt-1.5"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="email" class="block text-sm font-bold text-slate-800">
+                      メールアドレス<span class="lp-badge-required">必須</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      autocomplete="email"
+                      required
+                      aria-required="true"
+                      placeholder="例：tanaka@example.co.jp"
+                      class="lp-input mt-1.5"
+                    />
+                  </div>
+                </div>
+
+                <!-- 物件の所在地：都道府県・市区町村は必須、町名・番地は任意 -->
+                <fieldset>
+                  <legend class="text-sm font-bold text-slate-800">物件の所在地</legend>
+                  <div class="mt-1.5 grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-3">
+                    <div>
+                      <label for="property-prefecture" class="block text-xs font-bold text-slate-700">
+                        都道府県<span class="lp-badge-required">必須</span>
+                      </label>
+                      <select id="property-prefecture" name="property_prefecture" required aria-required="true" class="lp-input mt-1.5">
+                        <option value="">選択してください</option>
+                        <option value="神奈川県">神奈川県</option>
+                        <option value="東京都">東京都</option>
+                        <option value="千葉県">千葉県</option>
+                        <option value="埼玉県">埼玉県</option>
+                        <option value="群馬県">群馬県</option>
+                        <option value="栃木県">栃木県</option>
+                        <option value="茨城県">茨城県</option>
+                        <option value="静岡県">静岡県</option>
+                        <option value="その他">その他</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="property-city" class="block text-xs font-bold text-slate-700">
+                        市区町村<span class="lp-badge-required">必須</span>
+                      </label>
+                      <input type="text" id="property-city" name="property_city" required aria-required="true" placeholder="例：横浜市旭区" class="lp-input mt-1.5" />
+                    </div>
+                    <div class="sm:col-span-2 2xl:col-span-1">
+                      <label for="property-address-detail" class="block text-xs font-bold text-slate-700">
+                        町名・番地<span class="lp-badge-optional">任意</span>
+                      </label>
+                      <input type="text" id="property-address-detail" name="property_address_detail" placeholder="例：〇〇町1-2-3（地番でも可）" class="lp-input mt-1.5" />
+                      <p class="mt-1.5 text-xs text-slate-500">番地まで分かると、より正確な概算になります。</p>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+
+              <!-- おすすめ：概算の精度が上がる3項目（必須にはしない） -->
+              <div class="rounded-xl border border-brand-navy/20 bg-brand-navy-light/40 p-5 sm:p-6">
+                <h3 class="text-base font-black text-brand-navy-dark">
+                  概算の精度が上がる3項目<span class="lp-badge-recommended">おすすめ</span>
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600">この3つが分かると、概算がより正確になります。分かる範囲で、『約』でも構いません。</p>
+                <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-3">
+                  <div>
+                    <label for="building-structure" class="block text-sm font-bold text-slate-800">構造</label>
+                    <select id="building-structure" name="building_structure" class="lp-input mt-1.5 bg-white">
+                      <option value="">選択してください</option>
+                      <option value="鉄骨造">鉄骨造</option>
+                      <option value="RC造・SRC造">RC造・SRC造</option>
+                      <option value="木造">木造</option>
+                      <option value="混構造">混構造</option>
+                      <option value="分からない">分からない</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="floors" class="block text-sm font-bold text-slate-800">階数</label>
+                    <input type="text" id="floors" name="floors" placeholder="例：地上3階（地下があれば地下1階も）" class="lp-input mt-1.5 bg-white" />
+                  </div>
+                  <div class="sm:col-span-2 2xl:col-span-1">
+                    <label for="floor-area" class="block text-sm font-bold text-slate-800">延床面積（おおよそで可）</label>
+                    <input type="text" id="floor-area" name="floor_area" placeholder="例：約180坪（または約600㎡）" class="lp-input mt-1.5 bg-white" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3: 任意項目（物件情報・資料添付） -->
+              <div class="space-y-5 border-t border-slate-200 pt-7">
+                <div>
+                  <h3 class="text-base font-black text-brand-navy-dark">
+                    物件の詳しい情報（任意・分かる範囲で構いません）
+                  </h3>
+                  <p class="mt-1 text-xs text-slate-600">
+                    写真や図面・マイソクなどの資料があれば、より精度の高い概算をお出しできます。
+                  </p>
+                </div>
+
+                <!-- 担当者区分によって出し分ける任意項目 -->
+                <div class="rounded-lg border border-brand-navy/20 bg-brand-navy-light/40 p-4">
+                  <label for="dynamic-date-input" class="block text-sm font-bold text-brand-navy-dark">
+                    <span id="dynamic-date-label">引渡し予定日</span><span class="lp-badge-optional">任意</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="dynamic-date-input"
+                    name="schedule_target"
+                    placeholder="例：2026年9月末ごろ／未定"
+                    class="lp-input mt-1.5 bg-white"
+                  />
+                  <p id="dynamic-date-help" class="mt-1.5 text-xs text-slate-600">
+                    更地でのお引渡し目標時期がお決まりでしたらご記入ください。
+                  </p>
+                </div>
+
+                <!-- 複数ファイルアップロード -->
+                <div>
+                  <label for="attachments" class="block text-sm font-bold text-slate-800">
+                    建物の写真・図面・物件資料（複数ファイル可）<span class="lp-badge-optional">任意</span>
+                  </label>
+                  <div class="mt-1.5 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-center transition hover:border-brand-navy">
+                    <input
+                      type="file"
+                      id="attachments"
+                      name="attachments[]"
+                      multiple
+                      accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                      class="block w-full cursor-pointer text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-brand-navy file:px-4 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-brand-navy-dark"
+                    />
+                    <p class="mt-2 text-xs text-slate-500">
+                      JPG / PNG / PDF / Office資料など複数選択できます
+                    </p>
+                  </div>
+                  <ul id="file-list" class="mt-2.5 hidden space-y-1.5" aria-live="polite"></ul>
+                </div>
+
+                <!-- 建物の用途 / 敷地面積 / 築年数 -->
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 2xl:grid-cols-3">
+                  <div>
+                    <label for="building-use" class="block text-sm font-bold text-slate-800">
+                      建物の用途<span class="lp-badge-optional">任意</span>
+                    </label>
+                    <select id="building-use" name="building_use" class="lp-input mt-1.5">
+                      <option value="">選択してください</option>
+                      <option value="店舗">店舗</option>
+                      <option value="事務所・ビル">事務所・ビル</option>
+                      <option value="工場・倉庫">工場・倉庫</option>
+                      <option value="ガソリンスタンド">ガソリンスタンド</option>
+                      <option value="共同住宅">共同住宅</option>
+                      <option value="その他">その他</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="site-area" class="block text-sm font-bold text-slate-800">
+                      敷地面積<span class="lp-badge-optional">任意</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="site-area"
+                      name="site_area"
+                      placeholder="例：約250坪（または約820㎡）"
+                      class="lp-input mt-1.5"
+                    />
+                  </div>
+                  <div>
+                    <label for="building-age" class="block text-sm font-bold text-slate-800">
+                      築年数<span class="lp-badge-optional">任意</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="building-age"
+                      name="building_age"
+                      placeholder="例：築35年（または1990年築）"
+                      class="lp-input mt-1.5"
+                    />
+                  </div>
+                </div>
+
+                <!-- 残置物・設備の有無 -->
+                <fieldset>
+                  <legend class="text-sm font-bold text-slate-800">
+                    残置物・設備の有無<span class="lp-badge-optional">任意</span>
+                  </legend>
+                  <div class="mt-2 flex flex-wrap gap-5 text-sm text-slate-700">
+                    <label class="inline-flex cursor-pointer items-center gap-2">
+                      <input type="radio" name="remaining_items" value="あり" class="h-4 w-4 accent-brand-navy" />
+                      <span>あり</span>
+                    </label>
+                    <label class="inline-flex cursor-pointer items-center gap-2">
+                      <input type="radio" name="remaining_items" value="なし" class="h-4 w-4 accent-brand-navy" />
+                      <span>なし</span>
+                    </label>
+                    <label class="inline-flex cursor-pointer items-center gap-2">
+                      <input type="radio" name="remaining_items" value="不明" checked class="h-4 w-4 accent-brand-navy" />
+                      <span>不明</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <!-- ご要望・備考 -->
+                <div>
+                  <label for="remarks" class="block text-sm font-bold text-slate-800">
+                    ご要望・備考<span class="lp-badge-optional">任意</span>
+                  </label>
+                  <textarea
+                    id="remarks"
+                    name="remarks"
+                    rows="4"
+                    placeholder="前面道路の状況、地下タンク・キュービクルの有無、周辺施設への配慮事項などがあればご記入ください。"
+                    class="lp-input mt-1.5"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- 個人情報の取り扱いへの同意 -->
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <label for="privacy-consent" class="flex cursor-pointer items-start gap-3 text-sm text-slate-700">
+                  <input
+                    type="checkbox"
+                    id="privacy-consent"
+                    name="privacy_consent"
+                    required
+                    aria-required="true"
+                    class="mt-0.5 h-5 w-5 shrink-0 rounded accent-brand-navy"
+                  />
+                  <span>
+                    <a href="../privacy.html" target="_blank" rel="noopener" class="font-bold text-brand-navy underline hover:no-underline">個人情報の取り扱い</a>
+                    に同意する<span class="lp-badge-required">必須</span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- 送信ボタン（黄色地×紺文字） -->
+              <div class="pt-1 text-center">
+                <button
+                  type="submit"
+                  id="form-submit-btn"
+                  data-cta="form-submit"
+                  class="lp-btn-cta w-full px-8 py-4 text-base sm:w-auto sm:min-w-[320px] sm:text-lg"
+                >
+                  この内容で概算見積りを相談する
+                </button>
+                <p class="mt-3 text-xs text-slate-500">
+                  ※送信後、〔〇〕営業日以内にメールで概算をお送りします。
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ======================================================================
+       COMPONENT 11: STICKY CTA（スマホ追従CTA：フォーム表示中は自動で非表示）
+       ====================================================================== -->
+  <div id="sticky-cta" class="lp-sticky-cta is-hidden md:hidden" aria-hidden="true">
+    <a
+      href="#estimate-form"
+      data-cta="sticky-mobile"
+      class="lp-btn-cta w-full py-3.5 text-base"
+    >
+      <span>無料で概算見積</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <!-- ======================================================================
+       COMPONENT 12: FOOTER（フッター）
+       ====================================================================== -->
+  <footer class="bg-brand-navy-deep pb-24 pt-12 text-slate-300 md:pb-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 2xl:max-w-[90rem]">
+      <div class="flex flex-col justify-between gap-8 border-b border-white/15 pb-8 md:flex-row md:items-start">
+        <!-- ロゴ＋会社情報 -->
+        <div>
+          <div class="inline-flex items-center gap-3 rounded-lg bg-white px-3.5 py-2">
+            <!-- 画像差し替えメモ: ファイル名 logo-mark.png / 推奨サイズ 120×162px（縦横比維持） / alt: ブルスク興業株式会社 ロゴマーク -->
+            <img
+              src="../assets/images/logo-mark.png"
+              alt="ブルスク興業株式会社 ロゴマーク"
+              width="120"
+              height="162"
+              class="h-8 w-auto shrink-0"
+            />
+            <span class="text-base font-black tracking-tight text-brand-navy-dark">
+              ブルスク興業株式会社
+            </span>
+          </div>
+
+          <address class="mt-4 not-italic text-sm leading-relaxed text-slate-300">
+            <p>所在地：〒241-0032 神奈川県横浜市旭区今宿東町1478-11-201</p>
+            <p class="mt-1">
+              TEL：<a href="tel:0459582515" class="font-bold text-white hover:underline">045-958-2515</a>　FAX：045-330-5818
+            </p>
+            <p class="mt-1">メール：<a href="mailto:info@brusk.co.jp" class="text-white hover:underline">info@brusk.co.jp</a></p>
+            <p class="mt-1">建設業許可：神奈川県知事許可（般-4）第89992号（建築・解体・土木）</p>
+          </address>
+        </div>
+
+        <!-- リンク -->
+        <div id="footer-privacy" class="flex flex-col items-start gap-2.5 text-sm md:items-end">
+          <!-- 個人情報の取り扱い：LP専用ページ privacy.html（2026-12-22 作成。HPには該当ページなし） -->
+          <a
+            href="../privacy.html"
+            target="_blank"
+            rel="noopener"
+            class="font-medium text-slate-200 underline underline-offset-4 hover:text-brand-yellow"
+          >
+            個人情報の取り扱い
+          </a>
+          <a
+            href="https://brusk.co.jp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs text-slate-400 hover:text-white"
+          >
+            ブルスク興業株式会社 コーポレートサイト
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs text-slate-400">
+        &copy; ブルスク興業株式会社
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
