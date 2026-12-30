@@ -571,32 +571,7 @@
              - data-has-photo="false" のカードは写真枠を出さず文字だけで表示
              - 実写真が入ったら assets/images/works-XX.jpg を配置し、<img> のコメントを外して data-has-photo="true" に変更 -->
         <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- 実績カード1：〔神奈川県 大型商業施設〕（内容確定まで非表示：公開時に data-published="true" へ変更） -->
-          <article
-            class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
-            data-published="false"
-            data-has-photo="false"
-          >
-            <!-- 画像差し替えメモ: ファイル名 works-01.jpg / 推奨サイズ 800×520px / alt: 神奈川県の大型商業施設 解体施工実績写真 -->
-            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
-              <!-- <img src="../assets/images/works-01.jpg" alt="神奈川県の大型商業施設 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
-              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">〔神奈川県 大型商業施設〕</h3>
-              <dl class="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5 text-sm">
-                <div class="flex items-baseline justify-between gap-3">
-                  <dt class="shrink-0 text-xs font-bold text-slate-500">構造・規模</dt>
-                  <dd class="text-right font-bold text-slate-800">〔構造・規模〕</dd>
-                </div>
-                <div class="flex items-baseline justify-between gap-3">
-                  <dt class="shrink-0 text-xs font-bold text-slate-500">実働日数</dt>
-                  <dd class="text-right font-black text-brand-navy">〔日数〕</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-
-          <!-- 実績カード2：〔工場〕（内容確定まで非表示：公開時に data-published="true" へ変更） -->
+          <!-- 予備カード：〔工場〕（内容確定まで非表示：公開時に data-published="true" へ変更） -->
           <article
             class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
             data-published="false"
@@ -621,32 +596,79 @@
             </div>
           </article>
 
-          <!-- 実績カード3：千葉市稲毛区（205坪） -->
+          <!-- 実績カード1：ヤマダ電機 横須賀（旧店舗＋立体駐車場）（2,595坪） -->
           <article
             class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
             data-published="true"
-            data-has-photo="false"
+            data-has-photo="true"
           >
-            <!-- 画像差し替えメモ: ファイル名 works-03.jpg / 推奨サイズ 800×520px / alt: 千葉市稲毛区 鉄骨造205坪 解体施工実績写真 -->
             <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
-              <!-- <img src="../assets/images/works-03.jpg" alt="千葉市稲毛区 鉄骨造205坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+              <img src="../assets/images/works-new-01.jpg" alt="ヤマダ電機 横須賀（旧店舗＋立体駐車場）解体実績" width="800" height="520" loading="lazy" class="h-full w-full object-cover" />
             </div>
             <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
-              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">千葉市稲毛区</h3>
+              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">ヤマダ電機 横須賀（旧店舗＋立体駐車場）</h3>
               <dl class="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5 text-sm">
                 <div class="flex items-baseline justify-between gap-3">
                   <dt class="shrink-0 text-xs font-bold text-slate-500">構造・規模</dt>
-                  <dd class="text-right font-bold text-slate-800">鉄骨造 205坪</dd>
+                  <dd class="text-right font-bold text-slate-800">S造 3階 2,595坪</dd>
                 </div>
                 <div class="flex items-baseline justify-between gap-3">
-                  <dt class="shrink-0 text-xs font-bold text-slate-500">実働日数</dt>
-                  <dd class="text-right font-black text-brand-navy">24日</dd>
+                  <dt class="shrink-0 text-xs font-bold text-slate-500">工期</dt>
+                  <dd class="text-right font-black text-brand-navy">2026/7/1〜（施工中）</dd>
                 </div>
               </dl>
             </div>
           </article>
 
-          <!-- 実績カード4：横須賀市 ガソリンスタンド（169坪） -->
+          <!-- 実績カード2：若宮 松の湯（市川市）（260坪） -->
+          <article
+            class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+            data-published="true"
+            data-has-photo="true"
+          >
+            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
+              <img src="../assets/images/works-new-02.jpg" alt="若宮 松の湯（市川市）解体実績" width="800" height="520" loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">若宮 松の湯（市川市）</h3>
+              <dl class="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5 text-sm">
+                <div class="flex items-baseline justify-between gap-3">
+                  <dt class="shrink-0 text-xs font-bold text-slate-500">構造・規模</dt>
+                  <dd class="text-right font-bold text-slate-800">S造 260坪</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-3">
+                  <dt class="shrink-0 text-xs font-bold text-slate-500">実働日数</dt>
+                  <dd class="text-right font-black text-brand-navy">68日<span class="ml-1.5 text-xs font-medium text-slate-500">（2025/8/28〜11/22）</span></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 実績カード3：ヌーベルライフ富浜（約197坪） -->
+          <article
+            class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+            data-published="true"
+            data-has-photo="true"
+          >
+            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
+              <img src="../assets/images/works-new-03.jpg" alt="ヌーベルライフ富浜 解体実績" width="800" height="520" loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">ヌーベルライフ富浜</h3>
+              <dl class="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5 text-sm">
+                <div class="flex items-baseline justify-between gap-3">
+                  <dt class="shrink-0 text-xs font-bold text-slate-500">構造・規模</dt>
+                  <dd class="text-right font-bold text-slate-800">S造 3階 約197坪</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-3">
+                  <dt class="shrink-0 text-xs font-bold text-slate-500">実働日数</dt>
+                  <dd class="text-right font-black text-brand-navy">43日</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 実績カード4：横須賀市 ガソリンスタンド（169坪：HP実績） -->
           <article
             class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
             data-published="true"
@@ -673,97 +695,49 @@
             </div>
           </article>
 
-          <!-- 実績カード5：横浜市都筑区（165坪） -->
+          <!-- 実績カード5：君津市 子育て支援センター（123坪） -->
           <article
             class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
             data-published="true"
-            data-has-photo="false"
+            data-has-photo="true"
           >
-            <!-- 画像差し替えメモ: ファイル名 works-05.jpg / 推奨サイズ 800×520px / alt: 横浜市都筑区 鉄骨造3階165坪 解体施工実績写真 -->
             <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
-              <!-- <img src="../assets/images/works-05.jpg" alt="横浜市都筑区 鉄骨造3階165坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+              <img src="../assets/images/works-new-05.jpg" alt="君津市 子育て支援センター 解体実績" width="800" height="520" loading="lazy" class="h-full w-full object-cover" />
             </div>
             <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
-              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">横浜市都筑区</h3>
+              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">君津市 子育て支援センター</h3>
               <dl class="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5 text-sm">
                 <div class="flex items-baseline justify-between gap-3">
                   <dt class="shrink-0 text-xs font-bold text-slate-500">構造・規模</dt>
-                  <dd class="text-right font-bold text-slate-800">鉄骨造3階 165坪</dd>
+                  <dd class="text-right font-bold text-slate-800">RC造 平屋 123坪</dd>
                 </div>
                 <div class="flex items-baseline justify-between gap-3">
                   <dt class="shrink-0 text-xs font-bold text-slate-500">実働日数</dt>
-                  <dd class="text-right font-black text-brand-navy">39日</dd>
+                  <dd class="text-right font-black text-brand-navy">35日<span class="ml-1.5 text-xs font-medium text-slate-500">（2025/10/15〜12/23）</span></dd>
                 </div>
               </dl>
             </div>
           </article>
 
-          <!-- 実績カード6：千葉市美浜区（幕張）店舗（160坪） -->
+          <!-- 実績カード6：すし銚子丸 東寺山店（93坪） -->
           <article
             class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
             data-published="true"
-            data-has-photo="false"
+            data-has-photo="true"
           >
-            <!-- 画像差し替えメモ: ファイル名 works-06.jpg / 推奨サイズ 800×520px / alt: 千葉市美浜区（幕張）店舗 重量鉄骨造160坪 解体施工実績写真 -->
             <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
-              <!-- <img src="../assets/images/works-06.jpg" alt="千葉市美浜区（幕張）店舗 重量鉄骨造160坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
+              <img src="../assets/images/works-new-06.jpg" alt="すし銚子丸 東寺山店 解体実績" width="800" height="520" loading="lazy" class="h-full w-full object-cover" />
             </div>
             <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
-              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">千葉市美浜区（幕張）店舗</h3>
+              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">すし銚子丸 東寺山店</h3>
               <dl class="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5 text-sm">
                 <div class="flex items-baseline justify-between gap-3">
                   <dt class="shrink-0 text-xs font-bold text-slate-500">構造・規模</dt>
-                  <dd class="text-right font-bold text-slate-800">重量鉄骨造 160坪</dd>
+                  <dd class="text-right font-bold text-slate-800">S造 平屋 93坪</dd>
                 </div>
                 <div class="flex items-baseline justify-between gap-3">
                   <dt class="shrink-0 text-xs font-bold text-slate-500">実働日数</dt>
-                  <dd class="text-right font-black text-brand-navy">30日</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-
-          <!-- 実績カード7：東京都町田市（43坪） -->
-          <article
-            class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
-            data-published="true"
-            data-has-photo="false"
-          >
-            <!-- 画像差し替えメモ: ファイル名 works-07.jpg / 推奨サイズ 800×520px / alt: 東京都町田市 RC造43坪 解体施工実績写真 -->
-            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
-              <!-- <img src="../assets/images/works-07.jpg" alt="東京都町田市 RC造43坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
-              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">東京都町田市</h3>
-              <dl class="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5 text-sm">
-                <div class="flex items-baseline justify-between gap-3">
-                  <dt class="shrink-0 text-xs font-bold text-slate-500">構造・規模</dt>
-                  <dd class="text-right font-bold text-slate-800">RC造 43坪</dd>
-                </div>
-                <div class="flex items-baseline justify-between gap-3">
-                  <dt class="shrink-0 text-xs font-bold text-slate-500">実働日数</dt>
-                  <dd class="text-right font-black text-brand-navy">19日</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-
-          <!-- 実績カード8：横浜市神奈川区（244坪） -->
-          <article
-            class="lp-card-work flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
-            data-published="true"
-            data-has-photo="false"
-          >
-            <!-- 画像差し替えメモ: ファイル名 works-08.jpg / 推奨サイズ 800×520px / alt: 横浜市神奈川区 軽量鉄骨造244坪 解体施工実績写真 -->
-            <div class="lp-work-photo aspect-[20/13] w-full overflow-hidden bg-slate-100">
-              <!-- <img src="../assets/images/works-08.jpg" alt="横浜市神奈川区 軽量鉄骨造244坪 解体施工実績写真" width="800" height="520" loading="lazy" class="h-full w-full object-cover" /> -->
-            </div>
-            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
-              <h3 class="text-base font-black text-brand-navy-dark sm:text-lg">横浜市神奈川区</h3>
-              <dl class="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5 text-sm">
-                <div class="flex items-baseline justify-between gap-3">
-                  <dt class="shrink-0 text-xs font-bold text-slate-500">構造・規模</dt>
-                  <dd class="text-right font-bold text-slate-800">軽量鉄骨造 244坪</dd>
+                  <dd class="text-right font-black text-brand-navy">26日<span class="ml-1.5 text-xs font-medium text-slate-500">（2026/1/14〜2/20）</span></dd>
                 </div>
               </dl>
             </div>
@@ -832,8 +806,8 @@
             </div>
           </article>
 
-          <!-- 2. 大型商業施設（施工実績あり：OFF ※実績カードを公開したら data-has-record="true" に変更） -->
-          <article class="lp-card-building" data-has-record="false">
+          <!-- 2. 大型商業施設（施工実績あり：ON ※ヤマダ電機 横須賀 2,595坪 公開に伴いON） -->
+          <article class="lp-card-building" data-has-record="true">
             <span class="lp-badge-record">施工実績あり</span>
             <!-- 画像差し替えメモ: ファイル名 gen-commercial.jpg / 推奨サイズ 900×600px（3:2） / alt: 大型商業施設の外観イメージ -->
             <div class="aspect-[3/2] w-full overflow-hidden bg-slate-200">
